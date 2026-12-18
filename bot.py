@@ -1869,20 +1869,19 @@ def _format_user_label(user) -> str:
     full_name = " ".join(
         part for part in (getattr(user, "first_name", None), getattr(user, "last_name", None)) if part
     ).strip()
-    return html.escape(full_name) if full_name else "друг"
-
-
-def get_welcome_text(user=None) -> str:
+    return html.escape(full_name) if full_name else "
+    def get_welcome_text(user=None) -> str:
     return (
-        f"🔷 <b>Привет, {_format_user_label(user)}!</b>\n\n"
-        "<b>RIFT</b> — биржа Telegram: аккаунты, NFT-подарки, редкие юзернеймы, каналы/группы и услуги.\n\n"
-        "Покупай и продавай напрямую у других пользователей — сделка защищена: деньги покупателя "
-        "хранятся на площадке, пока он не подтвердит получение. Общение с продавцом и оформление лотов — "
-        "прямо в приложении, без переписки с ботом.\n\n"
-        "Жми «Каталог», чтобы посмотреть лоты, или «Продать», чтобы выставить свой."
+        f"👋 <b>Привет, {_format_user_label(user)}!</b>\n\n"
+        "<b>RIFT</b> — магазин аккаунтов Telegram.\n\n"
+        "✅ Номер аккаунта сразу после оплаты\n"
+        "🛡 Гарантия: замена или возврат, если аккаунт не рабочий\n"
+        "💸 Пополнение: USDT, СБП, подарками\n\n"
+        "Жми «Магазин» и выбирай страну 👇"
     )
-
-
+    
+    
+    
 WELCOME_BANNER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "welcome_banner.jpg")
 _welcome_banner_file_id: str = ""
 
