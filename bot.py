@@ -1921,12 +1921,8 @@ def app_btn(text: str, page: str) -> InlineKeyboardButton | None:
 
 def main_menu_keyboard(user_id: int) -> InlineKeyboardMarkup:
     rows = [
-        [app_btn("🛒 КАТАЛОГ / МАГАЗИН", "shop")],
-        [app_btn("📤 Продать", "sell") or InlineKeyboardButton(text="📤 Продать", callback_data="sell_start")],
-        [app_btn("👤 Профиль", "profile"), app_btn("💳 Пополнить", "deposit")],
-        [app_btn("📦 Заказы", "orders"), app_btn("💬 Чаты", "chats")],
-        [app_btn("🏆 Лидеры", "leaders"), app_btn("🆘 Поддержка", "help")],
-        [app_btn("❓ FAQ", "faq")],
+        [app_btn("🛒 Магазин", "shop")],
+        [app_btn("📦 Заказы", "orders"), app_btn("💬 Поддержка", "help")],
     ]
     rows = [[b for b in row if b] for row in rows]
     rows = [row for row in rows if row]
