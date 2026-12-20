@@ -41,7 +41,24 @@ from telethon.errors import (
 )
 from telethon.tl.functions.account import UpdateProfileRequest
 from telethon.tl.functions.photos import UploadProfilePhotoRequest
+from flask import Flask
+import threading
 
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bot is running"
+
+@app.route('/health')
+def health():
+    return "OK"
+
+def run_flask():
+    port = int(os.environ.get('PORT', 10000))
+    app.run(host='0.0.0.0', port=port)
+
+threading.Thread(target=run_flask, daemon=True).start()
 # Сообщение с фото (баннер приветствия) нельзя превратить в текст через edit_text —
 # Telegram отвечает ошибкой "there is no text in the message to edit". Патчим edit_text
 # глобально: если в сообщении есть фото — удаляем его и шлём новое текстовое вместо правки.
