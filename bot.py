@@ -1527,7 +1527,7 @@ def build_state_payload(user_id: int) -> dict:
                        else sum(1 for x in MARKET_LISTINGS.values() if x.get("active") and x.get("category") == k))}
             for k, lbl in CATEGORY_LABELS.items()
         ],
-        "market_listings": market_listings_public(viewer_uid=user_id),
+        "market_listings": [],
         "my_listings": [listing_view(lid, it, user_id) for lid, it in MARKET_LISTINGS.items() if it.get("seller_id") == user_id and it.get("active")],
         "favorites": [listing_view(lid, MARKET_LISTINGS[lid], user_id) for lid in FAVORITES.get(user_id, []) if lid in MARKET_LISTINGS and MARKET_LISTINGS[lid].get("active")],
         "following": [seller_public(sid, user_id) for sid in SELLER_FOLLOWS.get(user_id, []) if sid],
