@@ -435,7 +435,7 @@ def seller_public(seller_id: int | None, viewer_uid: int | None = None) -> dict 
         "reviews": r["count"],
         "deals": deals,
         "verified": deals >= VERIFIED_SELLER_MIN_DEALS,
-        "is_following": is_following_seller(viewer_uid, seller_id),
+        "is_following": False,
     }
 
 
