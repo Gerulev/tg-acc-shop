@@ -234,7 +234,7 @@ async def init_db() -> None:
     if not DATABASE_URL:
         print("ВНИМАНИЕ: DATABASE_URL не задан — данные не будут сохраняться в PostgreSQL.")
         return
-    DB_POOL = await asyncpg.create_pool(dsn=DATABASE_URL, min_size=1, max_size=5)
+    DB_POOL = await asyncpg.create_pool(dsn=DATABASE_URL, min_size=1, max_size=5, ssl="require")
     async with DB_POOL.acquire() as conn:
         await conn.execute(
             """
